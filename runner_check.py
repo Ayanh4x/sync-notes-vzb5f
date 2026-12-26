@@ -42,7 +42,8 @@ for it in items:
             time.sleep(2.5)
             continue
         break
-    safe = text.replace("\r", " ").replace("\n", " ")[:500]
+    lim = 4000 if code == 200 else 300
+    safe = text.replace("\r", " ").replace("\n", " ")[:lim]
     print("RESULT %s i=%s c=%s shard=%d u=%s status=%d dt=%.3f body=%s" % (tag, it["i"], it.get("c", ""), shard, it["u"], code, dt, safe), flush=True)
     if code == 429 and stop429:
         print("RESULT STOP429 i=%s shard=%d" % (it["i"], shard), flush=True)
